@@ -133,3 +133,5 @@ Built-in vanilla pack rules run at `priority: 25`, while external packs default 
 ## Packaging for release
 
 Zip the contents of `my-ctm-pack/` so that `modinfo.json` and `assets/` are at the top level of the archive (not nested inside an extra subfolder).
+
+For more real-world rules you can copy and adapt, see [Vanilla Pack Examples](Vanilla-Pack-Examples).
