@@ -25,7 +25,7 @@ You can change any setting live in chat without restarting Vintage Story:
 | `.ctm toggle polishedRockSlabs` | Turns connected polished rock slabs on or off. |
 | `.ctm toggle rivetedMetal` | Turns connected riveted metal blocks on or off. |
 | `.ctm toggle connectDifferentGlassColors` | Lets different glass colors connect to each other (off by default). |
-| `.ctm toggle innerSeams` | Turns inner seam lines on concave glass corners on or off (on by default). |
+| `.ctm toggle innerSeams` | Turns inner seam lines on concave glass corners on or off (off by default). |
 | `.ctm toggle all` | Enables or disables the entire mod live. |
 | `.ctm reload` | Reloads `ConnectedTexturesConfig.json`, rules, and textures, then redraws chunks. |
 
@@ -43,7 +43,7 @@ All toggles are saved in `ModConfig/ConnectedTexturesConfig.json`:
     "PolishedRockSlabs": true,
     "RivetedMetal": true,
     "ConnectDifferentGlassColors": false,
-    "InnerSeams": true
+    "InnerSeams": false
   }
 }
 ```
