@@ -47,17 +47,7 @@ Mark the pack as a client-only theme mod with `connectedtextures` as a dependenc
 
 The easiest way to start is **`border` mode**, which only requires **4 tiles** arranged in a single `2x2` transparent PNG (for example `64x64` total = four `32x32` tiles). ConnectedTextures stitches all 47 connected states automatically on the CPU when the game loads.
 
-```text
-+-------------------+-------------------+
-| 0: isolated       | 1: horizontal     |
-| (all 4 outer      | (top + bottom     |
-|  edges drawn)     |  edges only)      |
-+-------------------+-------------------+
-| 2: vertical       | 3: inner corners  |
-| (left + right     | (4 small inner    |
-|  edges only)      |  corner dots)     |
-+-------------------+-------------------+
-```
+![border 2x2 layout](images/layout-border-2x2.png)
 
 **Tips for crisp textures:**
 - Each tile must have even width and height (such as `16x16`, `32x32`, or `64x64`).
