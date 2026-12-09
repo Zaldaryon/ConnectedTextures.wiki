@@ -114,8 +114,8 @@ public class MyModSystem : ModSystem
 
 If your mod builds custom meshes inside `BlockEntity.OnTesselation` or `Block.OnJsonTesselation`, you can resolve the active connected texture sub-ID directly:
 
-- `ctmApi.TryResolveTextureSubId(block, sourceTextureSubId, worldFace, blockAccessor, pos, out int resolvedSubId)` for `BlockEntity.OnTesselation`
-- `ctmApi.TryResolveTextureSubId(block, sourceTextureSubId, worldFace, chunkBlocksExt, extIndex3d, out int resolvedSubId)` for `Block.OnJsonTesselation`
+- `ctmApi.TryResolveTextureSubId(block, sourceTextureSubId, worldFace, blockAccessor, pos, uvRotationSteps, out int resolvedTextureSubId)` for `BlockEntity.OnTesselation`
+- `ctmApi.TryResolveTextureSubId(block, sourceTextureSubId, worldFace, chunkBlocksExt, extIndex3d, posX, posY, posZ, uvRotationSteps, out int resolvedTextureSubId)` for `Block.OnJsonTesselation`
 - `ctmApi.RequestRebuild()` if your mod registers rules or groups dynamically after startup
 
 ## Debugging and testing tips

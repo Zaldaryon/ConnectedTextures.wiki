@@ -6,7 +6,7 @@ These are real rules from ConnectedTextures' built-in vanilla pack. Copy any of 
 
 Vanilla glass uses a two-slot JSON shape (`frame` for the dark lead border and `material` for the glass pane). Two separate rules let each slot do its job:
 
-- The `frame` rule replaces the lead border with a transparent `2x2` overlay (`replaceBase: true`), connects to matching glass blocks and slabs, and enables `innerSeams: true` so concave corners keep a clean line.
+- The `frame` rule replaces the lead border with a transparent `2x2` overlay (`replaceBase: true`) and connects to matching glass blocks and slabs. The built-in pack leaves `innerSeams` off by default (set `"innerSeams": true` if you want corner lines on concave glass corners).
 - The `material` rule uses `"mode": "fixed"` with `"seamlessBase": true` (and no `tile` path) to smooth out opposite-edge color jumps on the vanilla glass texture itself.
 
 ```json
@@ -19,7 +19,7 @@ Vanilla glass uses a two-slot JSON shape (`frame` for the dark lead border and `
     "replaceBase": true,
     "connect": {
       "match": ["game:glass-{color}", "game:glassslab-{color}-*"],
-      "innerSeams": true
+      "innerSeams": false
     },
     "priority": 100
   },
@@ -47,7 +47,7 @@ Glass slabs use `frame2` for the two wide faces and `frame` for the four narrow 
     "replaceBase": true,
     "connect": {
       "match": ["game:glassslab-{type}-*", "game:glass-{type}"],
-      "innerSeams": true
+      "innerSeams": false
     },
     "priority": 100
   },
@@ -59,7 +59,7 @@ Glass slabs use `frame2` for the two wide faces and `frame` for the four narrow 
     "replaceBase": true,
     "connect": {
       "match": ["game:glassslab-{type}-*", "game:glass-{type}"],
-      "innerSeams": true
+      "innerSeams": false
     },
     "priority": 100
   }
@@ -130,7 +130,7 @@ Polished rock slabs split into wide faces (`border` mode) and narrow edges (`sim
 
 ## 5. Riveted metal blocks (ordered `base` fallbacks + corroded variants)
 
-Not every vanilla metal has a `sheet-plain/{metal}1` texture (for example, bismuth only ships `bismuth3` and `plate/bismuth`). Passing an ordered array to `base` lets ConnectedTextures pick the first texture that exists for each metal automatically. Corroded riveted blocks use `tarnished/{metal}` as their base.
+Not every vanilla metal has a `sheet-plain/{metal}1` texture (for example, bismuth only ships `bismuth3` and `plate/bismuth`). Passing an ordered array to `base` lets ConnectedTextures pick the first texture that exists for each metal automatically. Corroded riveted blocks (and `game:metalblock-corroded-sheet-copper`) use `tarnished/{metal}` as their base.
 
 ```json
 [

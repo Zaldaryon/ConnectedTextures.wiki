@@ -72,7 +72,8 @@ All JSON predicates compile once into dense `BlockId` bitsets for O(1) neighbor 
 When rules allow different shapes or orientations to connect (such as full blocks with slabs, or perpendicular slabs at an L-corner), ConnectedTextures automatically checks each face's bounds from `CollisionBoxes` / `SelectionBoxes`:
 
 - Two faces only connect when they lie on the exact same plane, touch physically with no air gap, and the neighbor covers the full shared edge (so wider faces never lose borders on exposed halves).
-- For `MergeMaterial` transparent blocks (such as glass slabs), internal faces are culled only when the neighbor's opposite face sits flush and covers 100% of the face.
+- For standing slabs that meet a perpendicular standing slab at an L-corner, the top and bottom cap quad splits automatically into two halves: the overlapping half opens its border cleanly into the neighbor, while the exposed half keeps its full outer border.
+- For `MergeMaterial` transparent blocks (such as glass slabs), internal divider faces are culled when 100% covered by a flush neighbor, or clipped along the shared axis when half-covered (for example where a glass slab meets a full glass block or a perpendicular slab).
 - Full cubes take a single bitmask fast-path with zero overhead.
 
 ## Priority layering

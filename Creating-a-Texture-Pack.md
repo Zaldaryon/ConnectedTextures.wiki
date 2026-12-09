@@ -38,7 +38,7 @@ Mark the pack as a client-only theme mod with `connectedtextures` as a dependenc
   "requiredOnServer": false,
   "dependencies": {
     "game": "1.22.0",
-    "connectedtextures": "0.2.0"
+    "connectedtextures": "0.2.2"
   }
 }
 ```
